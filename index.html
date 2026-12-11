@@ -288,7 +288,7 @@ async function readPdf(buf){
     chars+=t.trim().length;pages.push({page:i,text:t});status(`Reading page ${i} of ${pdf.numPages}…`,'busy');
   }
   if(chars<40*pdf.numPages){ // scanned PDF: ask Claude to read the page images
-    if(!S||!(await canImages()))throw new Error('This PDF looks scanned (no text layer). Open FinePrint in Claude to read scanned pages, or upload a text PDF.');
+    if(!S||!(await canImages()))throw new Error('This PDF looks scanned (no text layer). Reading scanned pages isn\'t available on shared links; try a PDF with selectable text.');
     const max=Math.min(pdf.numPages,8),out=[];
     for(let i=1;i<=max;i++){
       status(`Reading scanned page ${i} of ${max}…`,'busy');
@@ -314,7 +314,7 @@ async function loadFile(f){
     if(ext==='pdf'||f.type==='application/pdf')pages=await readPdf(await f.arrayBuffer());
     else if(ext==='docx'){status('Opening the Word file…','busy');await loadLib('mammoth');const r=await window.mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});pages=[{page:null,text:r.value}]}
     else if(f.type.startsWith('image/')){
-      if(!S||!(await canImages()))throw new Error('Reading photos of documents needs FinePrint opened in Claude.');
+      if(!S||!(await canImages()))throw new Error('Reading photos isn\'t available on shared links. Try a PDF, Word or text file.');
       status('Reading the text in your photo…','busy');pages=[{page:null,text:await transcribe([f])}];
     }else{
       let t=await f.text();
@@ -335,7 +335,7 @@ async function openDoc(name,pages,isSample){
   renderAll();
   if(isSample){status('');return}
   if(S)await makeBrief();
-  else status(`Read ${passages.length} passages. Open FinePrint in Claude to get the written brief and answers. Search works now.`,'');
+  else status(`Read ${passages.length} passages. The AI brief isn't available on shared links, but you can read and search the document now.`,'');
 }
 
 /* ---------- Claude calls ---------- */
@@ -401,7 +401,7 @@ async function ask(q){
   q=q.trim();if(!q||!st.doc)return;
   const entry={q,a:'',pending:true};st.qa.push(entry);renderQA();$('#q').value='';
   const hits=search(q,5);
-  if(!S){entry.pending=false;entry.a=hits.length?`Written answers need FinePrint opened in Claude. These passages match your words: ${hits.map(h=>`[${h.id}]`).join(' ')}`:'Written answers need FinePrint opened in Claude, and no passage matched those words. Try other words in the document search.';renderQA();return}
+  if(!S){entry.pending=false;entry.a=hits.length?`AI answers aren't available on shared links. These passages match your words: ${hits.map(h=>`[${h.id}]`).join(' ')}`:'AI answers aren\'t available on shared links, and no passage matched those words. Try other words in the document search.';renderQA();return}
   const prev=st.qa.slice(-4,-1).filter(x=>!x.pending&&!x.err).map(x=>`Q: ${x.q}\nA: ${x.a}`).join('\n\n');
   const L=langName();
   const prompt=`You answer questions about one document using only its passages.
@@ -460,7 +460,7 @@ function renderBrief(){
   const sk='<div class="skel"></div><div class="skel" style="width:70%"></div>';
   if(!b){
     const off=!st.briefLoading;
-    $('#summary').innerHTML=off?'<span style="color:var(--mute)">The written brief appears here when FinePrint is opened in Claude. You can still read and search the document on the right.</span>':'Writing the brief…';
+    $('#summary').innerHTML=off?'<span style="color:var(--mute)">The AI brief isn\'t available on shared links. You can still read and search the document on the right, and the demo video shows the full app.</span>':'Writing the brief…';
     for(const id of ['#watch','#keys'])$(id).innerHTML=off?'<li class="empty">Not available yet.</li>':`<li>${sk}</li>`;
     $('#nums').innerHTML='';$('#wcount').textContent='';$('#chips').innerHTML='';$('#sayBrief').hidden=true;return;
   }
@@ -485,7 +485,7 @@ function renderDoc(){
   $('#passages').innerHTML=d.passages.map(p=>`<div class="ps${w.has(p.id)?' w':''}${k.has(p.id)?' k':''}" id="ps-${p.id}"><span class="pid">${p.id}${p.page?`<em>p. ${p.page}</em>`:''}</span>${w.has(p.id)?`<span class="note">Watch: ${esc(w.get(p.id))}</span>`:''}<span class="tx">${esc(p.text)}</span></div>`).join('');
 }
 function renderAll(){renderBrief();renderQA();renderDoc();setAI()}
-function setAI(){$('#aiState').textContent=!aiChecked?'':S?'Answers by Claude':'Search only (open in Claude for answers)'}
+function setAI(){$('#aiState').textContent=!aiChecked?'':S?'Answers by Claude':'Search only: AI answers aren\'t available on shared links'}
 function showPassage(id){
   const el=document.getElementById('ps-'+id);if(!el)return;
   document.querySelectorAll('.ps.hit').forEach(x=>x.classList.remove('hit'));
