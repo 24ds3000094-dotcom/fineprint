@@ -11,7 +11,7 @@ FinePrint reads a document for you and gives back:
 
 Every point and answer carries a tag like `P4`. Click it and the passage lights up in yellow highlighter, so you can check the answer yourself.
 
-**Try it live:** https://claude.ai/artifact/RwbWTz9D9hkk7k3A4uCpe5
+**Try it live:** [Open FinePrint](https://claude.ai/artifact/RwbWTz9D9hkk7k3A4uCpe5)
 
 On the shared link you can explore the sample brief, click citations, and upload and search your own documents. The AI features (new briefs, answers, photo reading, voice and read-aloud) are not available to visitors on a shared link, so the demo video shows them in action.
 
@@ -78,7 +78,7 @@ FinePrint uses retrieval-augmented generation (RAG), so answers come from the do
 
 ## Run it
 
-Open the live link above in Claude for the full app. To look at the code or try the offline features, download `index.html` and open it in a browser.
+Open [FinePrint](https://claude.ai/artifact/RwbWTz9D9hkk7k3A4uCpe5) to try the sample. To look at the code or try the offline features, download `index.html` and open it in a browser.
 
 ## Built with
 
