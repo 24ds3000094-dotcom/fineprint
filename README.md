@@ -11,7 +11,9 @@ FinePrint reads a document for you and gives back:
 
 Every point and answer carries a tag like `P4`. Click it and the passage lights up in yellow highlighter, so you can check the answer yourself.
 
-**Try it live:** https://claude.ai/artifact/RwbWTz9D9hkk7k3A4uCpe5 (open it while signed in to Claude)
+**Try it live:** https://claude.ai/artifact/RwbWTz9D9hkk7k3A4uCpe5
+
+On the shared link you can explore the sample brief, click citations, and upload and search your own documents. The AI features (new briefs, answers, photo reading, voice and read-aloud) are not available to visitors on a shared link, so the demo video shows them in action.
 
 Built for the Claude Builder Project Challenge by R Shunmugam (Priya).
 
@@ -60,7 +62,7 @@ FinePrint uses retrieval-augmented generation (RAG), so answers come from the do
 
 ## Limits
 
-- The AI brief, answers, photo reading and voice input work only when the page is opened in Claude. Opened anywhere else (for example straight from this repo), FinePrint can still read, show and search documents.
+- The AI brief, answers and photo reading work only for the artifact owner in Claude. On a shared link, or when `index.html` is opened from this repo, FinePrint can still read, show and search documents.
 - Voice input and read-aloud are available only to people in the artifact owner's Claude organization. Voice input also needs a Chromium browser (Chrome, Edge) or the Claude desktop app.
 - One file at a time. Scanned PDFs are read up to 8 pages.
 - Blurry photos and handwriting may be misread. Always check the cited passage.
